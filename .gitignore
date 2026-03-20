@@ -1,0 +1,46 @@
+# R package build artifacts
+*.tar.gz
+*.Rcheck/
+src/*.o
+src/*.so
+src/*.dll
+
+# R session files
+.Rhistory
+.Rdata
+.RData
+.Ruserdata
+.Rproj.user/
+
+# RStudio project file
+*.Rproj
+
+# Byte-compiled files
+*.rds
+
+# Coverage reports
+covr/
+codecov/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Documentation build
+docs/
+doc/
+Meta/
+
+# Package check logs
+*.Rcheck
+
+# Temporary files
+tmp/
+temp/

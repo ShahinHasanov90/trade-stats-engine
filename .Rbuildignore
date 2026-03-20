@@ -1,0 +1,16 @@
+^.*\.Rproj$
+^\.Rproj\.user$
+^\.github$
+^data-raw$
+^doc$
+^docs$
+^Meta$
+^LICENSE\.md$
+^README\.md$
+^Makefile$
+^codecov\.yml$
+^\.gitignore$
+^\.lintr$
+^_pkgdown\.yml$
+^pkgdown$
+^vignettes/articles$
