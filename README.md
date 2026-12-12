@@ -114,16 +114,32 @@ plot_anomalies(ts_data, anomalies)
 
 ## Performance
 
-| Operation | Dataset Size | Time |
-|---|---|---|
-| STL Decomposition | 10 years monthly | ~0.02s |
-| ARIMA Forecast (auto) | 10 years monthly | ~0.5s |
-| Changepoint Detection (PELT) | 10 years monthly | ~0.1s |
-| Granger Causality (6 lags) | 10 years monthly | ~0.05s |
-| HHI Computation | 100K records | ~0.3s |
-| Anomaly Detection (robust z) | 10 years daily | ~0.2s |
+No timing results are published yet. Earlier figures in this README were
+not backed by a reproducible script and have been removed.
 
-Benchmarked on Apple M1, 16 GB RAM, R 4.3.2. Performance scales linearly with data length for most operations.
+`benchmarks/bench.R` times each core operation on deterministic synthetic
+data (fixed seed) and prints the median, min and max elapsed time over
+several runs:
+
+| Operation | Synthetic input |
+|---|---|
+| STL decomposition (`decompose_trade`) | 120 monthly observations |
+| Forecast, automatic model selection (`forecast_trade`) | 120 monthly observations, horizon 12 |
+| Changepoint detection, PELT (`detect_changepoints`) | 120 monthly observations |
+| Granger causality, 6 lags (`test_granger_causality`) | 2 x 120 monthly observations |
+| HHI (`compute_hhi`) | 100,000 rows |
+| Anomaly detection, robust z-score (`detect_anomalies`) | 3,650 daily observations |
+
+Run it from the repository root (needs the packages listed under
+`Imports` in `DESCRIPTION`, plus `pkgload` or an installed `tradestats`):
+
+```bash
+Rscript benchmarks/bench.R            # 5 runs per operation
+BENCH_RUNS=10 Rscript benchmarks/bench.R
+```
+
+The script prints the R version, OS, CPU model and run count with the
+results, so reported numbers can be tied to the machine they came from.
 
 ## Project Structure
 
@@ -134,6 +150,7 @@ trade-stats-engine/
   tests/testthat/       # Unit tests
   vignettes/            # Long-form documentation
   data-raw/             # Scripts to generate sample data
+  benchmarks/           # Timing benchmark (bench.R)
   inst/examples/        # Example analysis scripts
   DESCRIPTION           # Package metadata
   NAMESPACE             # Exported functions
