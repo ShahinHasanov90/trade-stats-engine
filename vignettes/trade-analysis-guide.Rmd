@@ -21,14 +21,14 @@ knitr::opts_chunk$set(
 ## Overview
 
 The `tradestats` package provides a comprehensive toolkit for statistical
-analysis of customs trade data. This vignette walks through the main
+analysis of trade data. This vignette walks through the main
 analytical workflows: time series decomposition, forecasting, changepoint
 detection, Granger causality testing, concentration analysis, and anomaly
 detection.
 
 ## Generating Sample Data
 
-We start by generating synthetic trade data that mimics real customs
+We start by generating synthetic trade data that mimics real trade
 declaration patterns:
 
 ```{r generate-data}
@@ -52,14 +52,14 @@ trade_volume <- ts(
 ## Time Series Decomposition
 
 STL decomposition separates the time series into trend, seasonal, and
-remainder components. The customs calendar adjustment accounts for
+remainder components. The working-days calendar adjustment accounts for
 varying working days across months.
 
 ```{r decomposition, eval = FALSE}
-# Decompose with customs calendar adjustment
+# Decompose with working-days calendar adjustment
 decomp <- decompose_trade(
   trade_volume,
-  calendar = "customs",
+  calendar = "working_days",
   robust = TRUE
 )
 

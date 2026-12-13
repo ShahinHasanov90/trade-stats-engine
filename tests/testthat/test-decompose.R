@@ -23,11 +23,11 @@ test_that("decompose_trade returns all expected components", {
   expect_true("strength_seasonal" %in% names(result))
 })
 
-test_that("decompose_trade handles customs calendar", {
+test_that("decompose_trade handles working-days calendar", {
   set.seed(42)
   x <- ts(rnorm(120, 100, 10), start = c(2014, 1), frequency = 12)
-  result <- decompose_trade(x, calendar = "customs")
-  expect_equal(result$calendar, "customs")
+  result <- decompose_trade(x, calendar = "working_days")
+  expect_equal(result$calendar, "working_days")
   expect_length(result$trend, 120)
 })
 

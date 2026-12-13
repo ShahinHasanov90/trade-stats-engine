@@ -2,7 +2,7 @@
 #'
 #' @description
 #' STL decomposition for trade volume time series with custom handling for
-#' irregular customs data including holidays, weekends, and reporting gaps.
+#' irregular trade data including holidays, weekends, and reporting gaps.
 #'
 #' @name decompose
 #' @import stats
@@ -12,14 +12,14 @@ NULL
 #' Decompose Trade Time Series
 #'
 #' Performs STL (Seasonal and Trend decomposition using Loess) on trade volume
-#' time series data. Includes pre-processing for irregular customs data such as
+#' time series data. Includes pre-processing for irregular trade data such as
 #' holiday gaps, weekend reporting lags, and missing declarations.
 #'
 #' @param x A `ts` object containing trade volume data. Must have a frequency
 #'   of at least 4 (quarterly) for meaningful seasonal decomposition.
 #' @param calendar Character string specifying the calendar adjustment to apply.
-#'   One of `"none"` (default), `"customs"` (adjusts for typical customs
-#'   holidays and weekends), or `"trading_days"` (trading day adjustment).
+#'   One of `"none"` (default), `"working_days"` (adjusts for typical
+#'   public holidays and weekends), or `"trading_days"` (trading day adjustment).
 #' @param robust Logical. If `TRUE` (default), uses robust fitting in STL
 #'   to reduce the influence of outliers common in trade data.
 #' @param s_window Integer or `"periodic"`. The span of the loess window for
@@ -50,12 +50,12 @@ NULL
 #'   cumsum(rnorm(120, mean = 100, sd = 10)) + sin(1:120 * pi / 6) * 50,
 #'   start = c(2014, 1), frequency = 12
 #' )
-#' result <- decompose_trade(volumes, calendar = "customs", robust = TRUE)
+#' result <- decompose_trade(volumes, calendar = "working_days", robust = TRUE)
 #' print(result$strength_seasonal)
 #'
 #' @export
 decompose_trade <- function(x,
-                            calendar = c("none", "customs", "trading_days"),
+                            calendar = c("none", "working_days", "trading_days"),
                             robust = TRUE,
                             s_window = "periodic",
                             t_window = NULL,
@@ -148,11 +148,11 @@ apply_calendar_adjustment <- function(x, calendar) {
   freq <- frequency(x)
   start_time <- start(x)
 
-  if (calendar == "customs" && freq == 12) {
-    # Adjust for varying month lengths and typical customs holidays
+  if (calendar == "working_days" && freq == 12) {
+    # Adjust for varying month lengths and typical public holidays
     # (fewer working days in December/January, national holidays)
     month_indices <- cycle(x)
-    # Approximate working days per month (accounting for customs closures)
+    # Approximate working days per month (accounting for office closures)
     working_days <- c(20, 20, 22, 21, 22, 21, 22, 22, 21, 22, 21, 18)
     mean_days <- mean(working_days)
     adjustment <- mean_days / working_days[month_indices]

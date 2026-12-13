@@ -87,7 +87,7 @@ parse_hs_code <- function(hs_code) {
 #' Align Trade Dates to Standard Periods
 #'
 #' Aligns irregular trade data dates to standard period boundaries (monthly,
-#' quarterly, or yearly). Handles customs-specific date conventions.
+#' quarterly, or yearly). Handles trade-reporting date conventions.
 #'
 #' @param dates A Date vector or character vector parseable by
 #'   [lubridate::ymd()].

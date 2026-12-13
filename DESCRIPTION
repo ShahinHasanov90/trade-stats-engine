@@ -1,5 +1,5 @@
 Package: tradestats
-Title: Statistical Analysis Engine for Customs Trade Data
+Title: Statistical Analysis Engine for Trade Data
 Version: 0.1.0
 Authors@R: person(
     given = "Shahin",
@@ -7,10 +7,10 @@ Authors@R: person(
     email = "shahin@example.com",
     role = c("aut", "cre")
   )
-Description: Statistical analysis toolkit for customs trade data. Provides
+Description: Statistical analysis toolkit for trade data. Provides
     time series decomposition, trend detection, seasonal pattern extraction,
     and trade flow forecasting using classical and modern methods. Includes
-    STL decomposition with customs calendar handling, ARIMA/ETS forecasting
+    STL decomposition with working-day calendar handling, ARIMA/ETS forecasting
     with automatic model selection, changepoint detection via PELT, Granger
     causality testing for trade corridors, HHI concentration analysis, and
     statistical anomaly detection.

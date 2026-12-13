@@ -33,7 +33,7 @@ cat("Range:", round(min(trade_volume), 1), "to", round(max(trade_volume), 1), "\
 
 cat("=== STL Decomposition ===\n")
 
-decomp <- decompose_trade(trade_volume, calendar = "customs", robust = TRUE)
+decomp <- decompose_trade(trade_volume, calendar = "working_days", robust = TRUE)
 
 cat("Calendar adjustment: ", decomp$calendar, "\n")
 cat("Trend strength:      ", round(decomp$strength_trend, 3), "\n")

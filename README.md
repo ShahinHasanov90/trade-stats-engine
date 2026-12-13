@@ -5,13 +5,13 @@
 
 ## Overview
 
-Statistical analysis toolkit for customs trade data. Time series decomposition, trend detection, seasonal patterns, and trade flow forecasting using classical and modern methods.
+Statistical analysis toolkit for trade data. Time series decomposition, trend detection, seasonal patterns, and trade flow forecasting using classical and modern methods.
 
-Built for analysts and data engineers working with customs declarations, trade flow databases, and international commerce datasets. Handles the irregularities common in trade data: holiday gaps, weekend reporting lags, HS code revisions, and missing declarations.
+Built for analysts and data engineers working with import declarations, trade flow databases, and international commerce datasets. Handles the irregularities common in trade data: holiday gaps, weekend reporting lags, HS code revisions, and missing declarations.
 
 ## Features
 
-- **STL Decomposition** -- Seasonal-trend decomposition of trade volume time series with custom handling for irregular customs calendars
+- **STL Decomposition** -- Seasonal-trend decomposition of trade volume time series with custom handling for irregular reporting calendars
 - **ARIMA/ETS Forecasting** -- Automatic model selection with confidence intervals and multi-horizon forecasts
 - **Changepoint Detection** -- PELT algorithm for detecting sudden shifts in trade patterns (volume drops, price spikes, policy impacts)
 - **Granger Causality** -- Test whether one country's exports predict another country's imports across trade corridors
@@ -41,8 +41,8 @@ library(tradestats)
 data <- read.csv("trade_monthly.csv")
 ts_data <- ts(data$volume, start = c(2018, 1), frequency = 12)
 
-# STL decomposition with customs calendar adjustments
-result <- decompose_trade(ts_data, calendar = "customs", robust = TRUE)
+# STL decomposition with working-days calendar adjustments
+result <- decompose_trade(ts_data, calendar = "working_days", robust = TRUE)
 plot_decomposition(result)
 
 # Extract the trend component
@@ -114,16 +114,7 @@ plot_anomalies(ts_data, anomalies)
 
 ## Performance
 
-| Operation | Dataset Size | Time |
-|---|---|---|
-| STL Decomposition | 10 years monthly | ~0.02s |
-| ARIMA Forecast (auto) | 10 years monthly | ~0.5s |
-| Changepoint Detection (PELT) | 10 years monthly | ~0.1s |
-| Granger Causality (6 lags) | 10 years monthly | ~0.05s |
-| HHI Computation | 100K records | ~0.3s |
-| Anomaly Detection (robust z) | 10 years daily | ~0.2s |
-
-Benchmarked on Apple M1, 16 GB RAM, R 4.3.2. Performance scales linearly with data length for most operations.
+No published benchmark yet.
 
 ## Project Structure
 

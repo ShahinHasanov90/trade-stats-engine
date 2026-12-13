@@ -3,13 +3,13 @@
 \title{Decompose Trade Time Series}
 \description{
   Performs STL (Seasonal and Trend decomposition using Loess) on trade volume
-  time series data. Includes pre-processing for irregular customs data such as
+  time series data. Includes pre-processing for irregular trade data such as
   holiday gaps, weekend reporting lags, and missing declarations.
 }
 \usage{
 decompose_trade(
   x,
-  calendar = c("none", "customs", "trading_days"),
+  calendar = c("none", "working_days", "trading_days"),
   robust = TRUE,
   s_window = "periodic",
   t_window = NULL,
@@ -21,8 +21,8 @@ decompose_trade(
     frequency of at least 4 (quarterly) for meaningful seasonal decomposition.}
 
   \item{calendar}{Character string specifying the calendar adjustment to apply.
-    One of \code{"none"} (default), \code{"customs"} (adjusts for typical
-    customs holidays and weekends), or \code{"trading_days"} (trading day
+    One of \code{"none"} (default), \code{"working_days"} (adjusts for typical
+    public holidays and weekends), or \code{"trading_days"} (trading day
     adjustment).}
 
   \item{robust}{Logical. If \code{TRUE} (default), uses robust fitting in STL
@@ -52,9 +52,9 @@ decompose_trade(
 }
 \details{
   The function uses STL decomposition which is robust to outliers (when
-  \code{robust = TRUE}) and handles non-linear trends well. The customs
+  \code{robust = TRUE}) and handles non-linear trends well. The working-days
   calendar adjustment accounts for varying working days per month and
-  typical customs closure periods.
+  typical holiday closure periods.
 
   Strength measures follow Wang et al. (2006): a value near 1 indicates
   a strong component, while a value near 0 indicates a weak component.
@@ -69,7 +69,7 @@ volumes <- ts(
   cumsum(rnorm(120, mean = 100, sd = 10)) + sin(1:120 * pi / 6) * 50,
   start = c(2014, 1), frequency = 12
 )
-result <- decompose_trade(volumes, calendar = "customs", robust = TRUE)
+result <- decompose_trade(volumes, calendar = "working_days", robust = TRUE)
 print(result$strength_seasonal)
 print(result$strength_trend)
 }
